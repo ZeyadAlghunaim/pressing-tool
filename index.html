@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pressing Machine — Availability Assessment Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --green: #00e5a0;
+    --yellow: #ffd166;
+    --red: #ff4560;
+    --text: #e8f0fe;
+    --muted: #6b7fa3;
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(0,212,255,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(255,107,53,0.05) 0%, transparent 50%);
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,14,26,0.8);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 16px; }
+
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), #0080ff);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 14px;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+
+  .header-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .header-sub {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    margin-top: 1px;
+  }
+
+  .header-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: inline-block;
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.15);
+    padding: 5px 14px;
+    border-radius: 100px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--accent), #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* FORMULA STRIP */
+  .formula-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 32px;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .formula-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .formula-eq {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .formula-eq .f-var { color: var(--accent); }
+  .formula-eq .f-op { color: var(--muted); margin: 0 4px; }
+
+  .formula-divider { color: var(--border); font-size: 20px; }
+
+  /* SYSTEM INFO CARD */
+  .system-card {
+    background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(124,58,237,0.05));
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 16px;
+    padding: 24px 32px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .system-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--accent), #0080ff);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+
+  .system-info h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .system-info p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .system-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+  }
+
+  .spec-item {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .spec-item span { color: var(--accent); font-weight: 500; }
+
+  /* TWO COLUMN LAYOUT */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  /* INPUT CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: rgba(0,212,255,0.2); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  .card-icon.blue { background: rgba(0,212,255,0.1); }
+  .card-icon.orange { background: rgba(255,107,53,0.1); }
+  .card-icon.green { background: rgba(0,229,160,0.1); }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* FORM ELEMENTS */
+  .field-group { margin-bottom: 20px; }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .field-label label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .field-unit {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .field-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+    font-style: italic;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+  input[type="number"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+
+  input[type="number"].has-value { border-color: rgba(0,212,255,0.3); }
+
+  /* CALCULATE BUTTON */
+  .calc-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent), #0080ff);
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    letter-spacing: -0.3px;
+    transition: all 0.2s;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .calc-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s;
+  }
+
+  .calc-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,212,255,0.3); }
+  .calc-btn:hover::before { left: 100%; }
+  .calc-btn:active { transform: translateY(0); }
+
+  .reset-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .reset-btn:hover { border-color: var(--muted); color: var(--text); }
+
+  /* RESULTS SECTION */
+  .results-section {
+    display: none;
+    animation: fadeSlideUp 0.5s ease forwards;
+  }
+
+  .results-section.show { display: block; }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MAIN AVAILABILITY DISPLAY */
+  .availability-display {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .availability-display::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .avail-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .avail-number {
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+
+  .avail-status {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    padding: 6px 18px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .status-excellent { color: var(--green); background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.3); }
+  .status-good { color: var(--yellow); background: rgba(255,209,102,0.1); border: 1px solid rgba(255,209,102,0.3); }
+  .status-poor { color: var(--red); background: rgba(255,69,96,0.1); border: 1px solid rgba(255,69,96,0.3); }
+
+  .avail-interpretation {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* METRICS GRID */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .metric-icon { font-size: 20px; margin-bottom: 8px; }
+
+  .metric-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .metric-unit {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* INTERPRETATION CARD */
+  .interpretation-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+
+  .interp-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .interp-header h3 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .interp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .interp-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .interp-item-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .interp-item-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* BENCHMARK TABLE */
+  .benchmark-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+
+  .bench-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+
+  .bench-table th {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bench-table td {
+    font-size: 13px;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(30,45,69,0.5);
+    color: var(--text);
+  }
+
+  .bench-table tr:last-child td { border-bottom: none; }
+
+  .bench-table tr.highlight-row td { background: rgba(0,212,255,0.05); }
+
+  .bench-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+
+  .dot-green { background: var(--green); }
+  .dot-yellow { background: var(--yellow); }
+  .dot-red { background: var(--red); }
+
+  /* FORMULA BREAKDOWN */
+  .formula-breakdown {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 16px;
+    line-height: 2;
+  }
+
+  .formula-breakdown .f-calc { color: var(--accent); }
+  .formula-breakdown .f-result { color: var(--green); font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 64px;
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .footer-right {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .ai-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    margin-top: 8px;
+  }
+
+  .ai-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    header { padding: 16px 20px; }
+    main { padding: 32px 16px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .interp-grid { grid-template-columns: 1fr; }
+    .system-card { grid-template-columns: auto 1fr; }
+    .system-specs { display: none; }
+    .avail-number { font-size: 56px; }
+    footer { flex-direction: column; gap: 16px; padding: 24px 20px; }
+  }
+
+  /* SEPARATOR */
+  .section-sep {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="logo-mark">IE</div>
+    <div>
+      <div class="header-title">Availability Assessment Tool</div>
+      <div class="header-sub">IE 490 — Maintenance Engineering · King Saud University</div>
+    </div>
+  </div>
+  <div class="header-badge">🤖 AI-Assisted Development</div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Reliability Engineering Calculator</div>
+    <h1>Pressing Machine<br><span>Availability Analysis</span></h1>
+    <p class="hero-sub">Compute component availability using standard reliability metrics. Enter your system parameters below to get an instant assessment.</p>
+  </div>
+
+  <!-- FORMULA STRIP -->
+  <div class="formula-strip">
+    <span class="formula-label">Core Formula</span>
+    <span class="formula-divider">|</span>
+    <span class="formula-eq">
+      <span class="f-var">A</span>
+      <span class="f-op">=</span>
+      <span class="f-var">MTBF</span>
+      <span class="f-op"> ÷ (</span>
+      <span class="f-var">MTBF</span>
+      <span class="f-op">+</span>
+      <span class="f-var">MTTR</span>
+      <span class="f-op">)</span>
+    </span>
+    <span class="formula-divider">|</span>
+    <span class="formula-eq">
+      <span class="f-var">λ</span>
+      <span class="f-op">=</span>
+      <span class="f-op">1 ÷</span>
+      <span class="f-var">MTBF</span>
+    </span>
+  </div>
+
+  <!-- SYSTEM CARD -->
+  <div class="system-card">
+    <div class="system-icon">🔧</div>
+    <div class="system-info">
+      <h3>Wood Door Pressing Machine</h3>
+      <p>Hydraulic pressing unit used in door manufacturing — applies uniform pressure for lamination and bonding. Selected from graduation project factory (wood door manufacturing plant).</p>
+    </div>
+    <div class="system-specs">
+      <div class="spec-item">System Type: <span>Hydraulic Press</span></div>
+      <div class="spec-item">Industry: <span>Wood Manufacturing</span></div>
+      <div class="spec-item">Default MTBF: <span>120 hrs</span></div>
+      <div class="spec-item">Default MTTR: <span>8 hrs</span></div>
+    </div>
+  </div>
+
+  <!-- INPUT SECTION -->
+  <div class="section-label">01 — Input Parameters</div>
+  <div class="grid-2">
+
+    <!-- INPUT CARD A: RELIABILITY -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon blue">📊</div>
+        <div>
+          <div class="card-title">Reliability Parameters</div>
+          <div class="card-subtitle">Time-based failure metrics</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">
+          <label>MTBF — Mean Time Between Failures</label>
+          <span class="field-unit">hours</span>
+        </div>
+        <input type="number" id="mtbf" value="120" min="0.1" step="0.1" placeholder="e.g. 120" oninput="markFilled(this)">
+        <div class="field-hint">Average operating time between consecutive failures</div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">
+          <label>MTTR — Mean Time To Repair</label>
+          <span class="field-unit">hours</span>
+        </div>
+        <input type="number" id="mttr" value="8" min="0.01" step="0.01" placeholder="e.g. 8" oninput="markFilled(this)">
+        <div class="field-hint">Average time required to restore machine to operation</div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">
+          <label>Operating Hours per Year</label>
+          <span class="field-unit">hours/yr</span>
+        </div>
+        <input type="number" id="oph" value="6000" min="1" step="1" placeholder="e.g. 6000" oninput="markFilled(this)">
+        <div class="field-hint">Total planned operating hours annually (used for downtime estimation)</div>
+      </div>
+    </div>
+
+    <!-- INPUT CARD B: ASSUMPTIONS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon orange">⚙️</div>
+        <div>
+          <div class="card-title">System Assumptions</div>
+          <div class="card-subtitle">Pre-defined for pressing machine</div>
+        </div>
+      </div>
+
+      <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+        <div style="font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 12px;">Operating Assumptions</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);">
+            <span style="color: var(--green);">✓</span> Exponential failure distribution (constant failure rate)
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);">
+            <span style="color: var(--green);">✓</span> Single-component series system model
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);">
+            <span style="color: var(--green);">✓</span> Repair restores machine to "as-good-as-new" condition
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);">
+            <span style="color: var(--green);">✓</span> Availability is steady-state (long-run) estimate
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);">
+            <span style="color: var(--green);">✓</span> Preventive maintenance not included in MTTR
+          </div>
+        </div>
+      </div>
+
+      <div style="background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.15); border-radius: 12px; padding: 16px; font-size: 12px; color: var(--muted); line-height: 1.6;">
+        <strong style="color: var(--accent);">Default data source:</strong> Industry benchmark values for hydraulic pressing machines in wood manufacturing. MTBF = 120 hrs is typical for machines with regular preventive maintenance on 3-shift operations.
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">
+        ⚡ Calculate Availability
+      </button>
+      <button class="reset-btn" onclick="resetForm()">Reset to defaults</button>
+    </div>
+
+  </div>
+
+  <!-- RESULTS SECTION -->
+  <div class="results-section" id="results">
+    <div class="section-sep"></div>
+    <div class="section-label">02 — Results</div>
+
+    <!-- MAIN AVAILABILITY NUMBER -->
+    <div class="availability-display">
+      <div class="avail-label">Component Availability ( A )</div>
+      <div class="avail-number" id="avail-number">—</div>
+      <div id="avail-status" class="avail-status">—</div>
+      <div class="avail-interpretation" id="avail-interpretation">—</div>
+
+      <!-- Formula Breakdown -->
+      <div class="formula-breakdown" id="formula-breakdown"></div>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon">💥</div>
+        <div class="metric-label">Failure Rate (λ)</div>
+        <div class="metric-value" id="res-lambda">—</div>
+        <div class="metric-unit">failures per hour</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">🔁</div>
+        <div class="metric-label">Repair Rate (μ)</div>
+        <div class="metric-value" id="res-mu">—</div>
+        <div class="metric-unit">repairs per hour</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">⏱️</div>
+        <div class="metric-label">Expected Downtime</div>
+        <div class="metric-value" id="res-downtime">—</div>
+        <div class="metric-unit">hours per year</div>
+      </div>
+    </div>
+
+    <!-- INTERPRETATION -->
+    <div class="interpretation-card">
+      <div class="interp-header">
+        <div class="card-icon green">💡</div>
+        <h3>Engineering Interpretation</h3>
+      </div>
+      <div class="interp-grid">
+        <div class="interp-item">
+          <div class="interp-item-label">System Uptime</div>
+          <div class="interp-item-value" id="interp-uptime">—</div>
+        </div>
+        <div class="interp-item">
+          <div class="interp-item-label">Annual Operational Hours</div>
+          <div class="interp-item-value" id="interp-optime">—</div>
+        </div>
+        <div class="interp-item">
+          <div class="interp-item-label">Expected Failures/Year</div>
+          <div class="interp-item-value" id="interp-failures">—</div>
+        </div>
+        <div class="interp-item">
+          <div class="interp-item-label">Maintenance Recommendation</div>
+          <div class="interp-item-value" id="interp-rec">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENCHMARK TABLE -->
+    <div class="benchmark-card">
+      <div class="card-header">
+        <div class="card-icon blue">📈</div>
+        <div>
+          <div class="card-title">Availability Benchmark</div>
+          <div class="card-subtitle">Industry standard reference levels</div>
+        </div>
+      </div>
+      <table class="bench-table">
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>Availability Range</th>
+            <th>Classification</th>
+            <th>Typical Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="bench-dot dot-green"></span>World Class</td>
+            <td>≥ 99%</td>
+            <td>Excellent</td>
+            <td>Critical infrastructure, aerospace</td>
+          </tr>
+          <tr>
+            <td><span class="bench-dot dot-green"></span>High</td>
+            <td>95% – 99%</td>
+            <td>Very Good</td>
+            <td>Continuous process industries</td>
+          </tr>
+          <tr id="your-row" class="highlight-row">
+            <td><span class="bench-dot" id="your-dot"></span><strong>Your Result</strong></td>
+            <td id="bench-your-val">—</td>
+            <td id="bench-your-class">—</td>
+            <td>Wood door pressing machine</td>
+          </tr>
+          <tr>
+            <td><span class="bench-dot dot-yellow"></span>Acceptable</td>
+            <td>85% – 95%</td>
+            <td>Good</td>
+            <td>Discrete manufacturing</td>
+          </tr>
+          <tr>
+            <td><span class="bench-dot dot-red"></span>Poor</td>
+            <td>&lt; 85%</td>
+            <td>Needs Improvement</td>
+            <td>Requires PM program upgrade</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- end results -->
+
+</main>
+
+<footer>
+  <div class="footer-left">
+    <strong style="color: var(--text);">IE 490 — Maintenance Engineering</strong><br>
+    Industrial Engineering Department · College of Engineering · King Saud University<br>
+    Lab Work Assignment — AI-Assisted Availability Assessment Tool
+    <div class="ai-tag">
+      <div class="ai-dot"></div>
+      Developed with Claude AI (Anthropic) — Code generation, UI design & formula implementation
+    </div>
+  </div>
+  <div class="footer-right">
+    Formula: A = MTBF / (MTBF + MTTR)<br>
+    Reference: Blanchard, B.S. — Maintainability Engineering<br>
+    <span style="color: var(--accent);">May 2026</span>
+  </div>
+</footer>
+
+<script>
+  function markFilled(el) {
+    el.classList.toggle('has-value', el.value !== '');
+  }
+
+  function calculate() {
+    const mtbf = parseFloat(document.getElementById('mtbf').value);
+    const mttr = parseFloat(document.getElementById('mttr').value);
+    const oph  = parseFloat(document.getElementById('oph').value);
+
+    // Validation
+    if (isNaN(mtbf) || mtbf <= 0) { alert('Please enter a valid MTBF value greater than 0.'); return; }
+    if (isNaN(mttr) || mttr <= 0) { alert('Please enter a valid MTTR value greater than 0.'); return; }
+    if (isNaN(oph)  || oph  <= 0) { alert('Please enter a valid Operating Hours value.'); return; }
+
+    // --- CALCULATIONS ---
+    const A        = mtbf / (mtbf + mttr);          // Availability
+    const pct      = (A * 100).toFixed(2);
+    const lambda   = (1 / mtbf).toFixed(6);          // Failure rate λ
+    const mu       = (1 / mttr).toFixed(6);           // Repair rate μ
+    const downtime = ((1 - A) * oph).toFixed(1);     // Annual downtime
+    const uptime   = (A * oph).toFixed(1);            // Annual uptime
+    const failures = (oph / (mtbf + mttr)).toFixed(1); // Expected failures/year
+
+    // Status classification
+    let statusClass, statusText, interpretation, rec;
+    if (A >= 0.99) {
+      statusClass = 'status-excellent';
+      statusText  = '🟢 World Class';
+      interpretation = 'Exceptional availability. The pressing machine demonstrates near-perfect reliability. Maintain current preventive maintenance schedule.';
+      rec = 'Continue current PM schedule; consider predictive maintenance sensors to sustain world-class performance.';
+    } else if (A >= 0.95) {
+      statusClass = 'status-excellent';
+      statusText  = '🟢 Very Good';
+      interpretation = 'High availability. The machine is highly reliable and well-maintained. Minor improvements to repair time could push into world-class territory.';
+      rec = 'Review spare parts inventory to reduce MTTR. Consider condition-based monitoring.';
+    } else if (A >= 0.85) {
+      statusClass = 'status-good';
+      statusText  = '🟡 Acceptable';
+      interpretation = 'Adequate availability for discrete manufacturing. There is room for improvement by reducing unplanned downtime or optimizing repair procedures.';
+      rec = 'Implement SOP for faster repairs. Increase PM frequency. Consider root cause analysis on top failure modes.';
+    } else {
+      statusClass = 'status-poor';
+      statusText  = '🔴 Needs Improvement';
+      interpretation = 'Low availability. The pressing machine has significant reliability issues. Immediate action required to reduce failures and repair time.';
+      rec = 'Urgent: implement PM program, analyze failure modes, improve spare parts availability, and train maintenance staff.';
+    }
+
+    // Benchmark dot color
+    const dot = document.getElementById('your-dot');
+    dot.className = 'bench-dot ' + (A >= 0.95 ? 'dot-green' : A >= 0.85 ? 'dot-yellow' : 'dot-red');
+
+    // --- UPDATE DOM ---
+    const numEl = document.getElementById('avail-number');
+    numEl.textContent = pct + '%';
+    numEl.style.color = A >= 0.95 ? 'var(--green)' : A >= 0.85 ? 'var(--yellow)' : 'var(--red)';
+
+    const statusEl = document.getElementById('avail-status');
+    statusEl.textContent = statusText;
+    statusEl.className = 'avail-status ' + statusClass;
+
+    document.getElementById('avail-interpretation').textContent = interpretation;
+
+    // Formula breakdown
+    document.getElementById('formula-breakdown').innerHTML =
+      `A = MTBF / (MTBF + MTTR)<br>` +
+      `<span class="f-calc">A = ${mtbf} / (${mtbf} + ${mttr})</span><br>` +
+      `<span class="f-calc">A = ${mtbf} / ${mtbf + mttr}</span><br>` +
+      `<span class="f-result">A = ${pct}%</span>`;
+
+    document.getElementById('res-lambda').textContent = lambda;
+    document.getElementById('res-mu').textContent     = mu;
+    document.getElementById('res-downtime').textContent = downtime;
+
+    document.getElementById('interp-uptime').textContent    = `Machine is operational ${pct}% of planned time.`;
+    document.getElementById('interp-optime').textContent    = `${uptime} hrs operational out of ${oph} hrs planned.`;
+    document.getElementById('interp-failures').textContent  = `~${failures} failure cycles per year (each cycle = MTBF + MTTR).`;
+    document.getElementById('interp-rec').textContent       = rec;
+
+    document.getElementById('bench-your-val').textContent   = pct + '%';
+    document.getElementById('bench-your-class').textContent = A >= 0.99 ? 'World Class' : A >= 0.95 ? 'Very Good' : A >= 0.85 ? 'Acceptable' : 'Poor';
+
+    // Show results
+    const resultsEl = document.getElementById('results');
+    resultsEl.classList.remove('show');
+    void resultsEl.offsetWidth; // reflow
+    resultsEl.classList.add('show');
+    setTimeout(() => resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+
+  function resetForm() {
+    document.getElementById('mtbf').value = 120;
+    document.getElementById('mttr').value = 8;
+    document.getElementById('oph').value  = 6000;
+    document.getElementById('results').classList.remove('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Auto-calculate on load with defaults
+  window.addEventListener('load', () => { calculate(); });
+</script>
+</body>
+</html>
